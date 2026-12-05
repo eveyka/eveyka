@@ -1,0 +1,427 @@
+{
+  "admin": {
+    "username": "admin",
+    "passwordHash": "$2b$10$OTwsXGyTICP5HY8.bCI8Z./xy4rhZPS0ZSUktzEqd6U1IT3MfZY0m"
+  },
+  "media": [
+    {
+      "id": "post-1",
+      "title": "Neon Nights in Shibuya",
+      "description": "Late night Tokyo cyber aesthetics in 4K 🌧️✨ #cyberpunk #aesthetic",
+      "type": "image",
+      "category": "cyberpunk",
+      "url": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=1080&auto=format&fit=crop&q=80",
+      "thumbnail": "https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=300&auto=format&fit=crop&q=80",
+      "isLocked": false,
+      "isVip": false,
+      "likes": 482,
+      "fakeLikes": 210,
+      "views": 3200,
+      "createdAt": "2026-10-09T03:30:00.000Z",
+      "comments": [
+        {
+          "id": "c1",
+          "username": "alex_vibe",
+          "text": "This lighting is absolutely gorgeous! 🔥",
+          "createdAt": "2026-10-09T03:45:00.000Z"
+        },
+        {
+          "id": "c2",
+          "username": "sara_designs",
+          "text": "Such clean aesthetic vibes! ✨",
+          "createdAt": "2026-10-09T04:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "post-2",
+      "title": "Sunset Horizon Cinematic Reel",
+      "description": "Golden hour cinematic aerial reel 🌅 #reels #aesthetic",
+      "type": "video",
+      "category": "reels",
+      "url": "https://assets.mixkit.co/videos/preview/mixkit-set-of-plateaus-seen-from-the-sky-in-a-sunset-26070-large.mp4",
+      "thumbnail": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&auto=format&fit=crop&q=80",
+      "isLocked": false,
+      "isVip": false,
+      "likes": 890,
+      "fakeLikes": 430,
+      "views": 5800,
+      "createdAt": "2026-10-09T02:15:00.000Z",
+      "comments": [
+        {
+          "id": "c3",
+          "username": "neo_pulse",
+          "text": "Incredible reel! Keep these coming 🚀",
+          "createdAt": "2026-10-09T02:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "post-3",
+      "title": "VIP Secret Vault: Golden Hour",
+      "description": "Members only exclusive vault drop 💎 Unlock VIP to view full session! #vip",
+      "type": "image",
+      "category": "vip",
+      "url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1080&auto=format&fit=crop&q=80",
+      "thumbnail": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&auto=format&fit=crop&q=80",
+      "isLocked": true,
+      "isVip": true,
+      "likes": 1240,
+      "fakeLikes": 650,
+      "views": 9400,
+      "createdAt": "2026-10-08T22:00:00.000Z",
+      "comments": [
+        {
+          "id": "c4",
+          "username": "vip_king",
+          "text": "Totally worth the VIP pass 👑",
+          "createdAt": "2026-10-08T22:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "post-4",
+      "title": "Deep Forest Mist & Pine",
+      "description": "Serene wilderness morning walk 🌲🧘‍♀️ #nature #aesthetic",
+      "type": "image",
+      "category": "nature",
+      "url": "https://images.unsplash.com/photo-1448375240586-882707db888b?w=1080&auto=format&fit=crop&q=80",
+      "thumbnail": "https://images.unsplash.com/photo-1448375240586-882707db888b?w=300&auto=format&fit=crop&q=80",
+      "isLocked": false,
+      "isVip": false,
+      "likes": 612,
+      "fakeLikes": 180,
+      "views": 4100,
+      "createdAt": "2026-10-08T19:20:00.000Z",
+      "comments": [
+        {
+          "id": "c5",
+          "username": "green_soul",
+          "text": "So peaceful and calming 🌿",
+          "createdAt": "2026-10-08T20:10:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "post-5",
+      "title": "Starlight Lake Motion",
+      "description": "Cosmic time-lapse under midnight skies 🌌⚡ #reels #aesthetic",
+      "type": "video",
+      "category": "reels",
+      "url": "https://assets.mixkit.co/videos/preview/mixkit-night-sky-with-stars-at-a-calm-lake-time-lapse-sequence-4304-large.mp4",
+      "thumbnail": "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=300&auto=format&fit=crop&q=80",
+      "isLocked": false,
+      "isVip": false,
+      "likes": 980,
+      "fakeLikes": 350,
+      "views": 7200,
+      "createdAt": "2026-10-08T16:40:00.000Z",
+      "comments": [
+        {
+          "id": "c6",
+          "username": "sky_watcher",
+          "text": "Next level video reel! 🔥",
+          "createdAt": "2026-10-08T17:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "analytics": {
+    "totalPageViews": 120,
+    "sessions": [
+      {
+        "sessionId": "sess-gvgl1fb1a8r-1791518854072",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-10-09T04:07:34.460Z",
+        "updatedAt": "2026-10-09T04:09:18.978Z",
+        "durationSeconds": 101
+      },
+      {
+        "sessionId": "sess-ls62nlumcuh-1791518961421",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-10-09T04:09:21.438Z",
+        "updatedAt": "2026-10-09T04:36:59.285Z",
+        "durationSeconds": 1161
+      },
+      {
+        "sessionId": "sess-pbxm14q2h8j-1791518975308",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-10-09T04:09:35.317Z",
+        "updatedAt": "2026-10-09T04:41:49.282Z",
+        "durationSeconds": 800
+      },
+      {
+        "sessionId": "sess-x150gopnjb-1791519200616",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-10-09T04:13:20.630Z",
+        "updatedAt": "2026-10-09T04:42:01.283Z",
+        "durationSeconds": 819
+      },
+      {
+        "sessionId": "sess-x2eyblm3t0s-1791519400048",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-10-09T04:16:40.059Z",
+        "updatedAt": "2026-10-09T04:41:50.285Z",
+        "durationSeconds": 789
+      },
+      {
+        "sessionId": "sess-806s6jug6ca-1791519704423",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-10-09T04:21:44.484Z",
+        "updatedAt": "2026-10-09T04:41:48.290Z",
+        "durationSeconds": 482
+      },
+      {
+        "sessionId": "sess-e0x17r14yhr-1791520078194",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-10-09T04:27:58.208Z",
+        "updatedAt": "2026-10-09T04:40:53.281Z",
+        "durationSeconds": 524
+      },
+      {
+        "sessionId": "sess-mr701kyjht-1791520130706",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-10-09T04:28:50.723Z",
+        "updatedAt": "2026-10-09T04:41:48.286Z",
+        "durationSeconds": 579
+      },
+      {
+        "sessionId": "sess-q996t3gubca-1791520541092",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-10-09T04:35:41.179Z",
+        "updatedAt": "2026-10-09T04:41:48.302Z",
+        "durationSeconds": 348
+      },
+      {
+        "sessionId": "sess-h8a724u2he4-1794814153568",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-11-16T07:29:13.668Z",
+        "updatedAt": "2026-11-16T07:30:04.715Z",
+        "durationSeconds": 46
+      },
+      {
+        "sessionId": "sess-bectqn4jw45-1794814205081",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-11-16T07:30:05.088Z",
+        "updatedAt": "2026-11-16T07:32:48.399Z",
+        "durationSeconds": 157
+      },
+      {
+        "sessionId": "sess-tpbetrovm1-1794816175679",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-11-16T08:02:55.718Z",
+        "updatedAt": "2026-11-16T08:03:02.047Z",
+        "durationSeconds": 6
+      },
+      {
+        "sessionId": "sess-9r6g7jekh4l-1796463081371",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-12-05T09:31:21.446Z",
+        "updatedAt": "2026-12-05T09:48:39.046Z",
+        "durationSeconds": 1003
+      },
+      {
+        "sessionId": "sess-zsgjftt433-1796463157190",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-12-05T09:32:37.194Z",
+        "updatedAt": "2026-12-05T10:02:03.058Z",
+        "durationSeconds": 1766
+      },
+      {
+        "sessionId": "sess-tmm5h29kmtg-1796463552874",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-12-05T09:39:12.881Z",
+        "updatedAt": "2026-12-05T10:02:18.046Z",
+        "durationSeconds": 669
+      }
+    ]
+  },
+  "users": [
+    {
+      "id": "usr_1790319330649_189",
+      "email": "housie009@gmail.com",
+      "passwordHash": "$2b$10$RwtioHfJqtgc/Rd8sGbG2exrXU.ihspnWOjoNFTuTEqLw3lnx7Diy",
+      "displayName": "housie009",
+      "photoURL": "",
+      "role": "user",
+      "isPremium": false,
+      "createdAt": "2026-09-25T06:55:30.650Z",
+      "lastLogin": "2026-10-09T04:28:00.445Z"
+    }
+  ],
+  "chatMessages": {},
+  "aiKeys": [],
+  "privateImages": [],
+  "vipPlans": [
+    {
+      "id": "plan_day",
+      "name": "1 Day VIP Pass",
+      "durationDays": 1,
+      "price": 49,
+      "originalPrice": 99,
+      "badgeText": "STARTER",
+      "description": "Instant 24-hour full access to VIP Calling, Unlimited Photos & Chats",
+      "features": [
+        "Unlimited Audio & Video Calls",
+        "Unlimited HD Photos & Private Vault",
+        "Unlimited AI Chat & Fast Replies",
+        "Access to all VIP Feed Posts",
+        "VIP Golden Badge"
+      ],
+      "isActive": true,
+      "displayOrder": 1,
+      "createdAt": "2026-10-09T04:07:34.210Z"
+    },
+    {
+      "id": "plan_week",
+      "name": "7 Days Super VIP",
+      "durationDays": 7,
+      "price": 199,
+      "originalPrice": 399,
+      "badgeText": "HOT OFFER",
+      "description": "Complete 1-Week Unrestricted VIP Access",
+      "features": [
+        "Unlimited Audio & Video Calls",
+        "Unlimited HD Photos & Private Vault",
+        "Unlimited AI Chat & Fast Replies",
+        "Access to all VIP Feed Posts",
+        "Priority Call Connection",
+        "VIP Golden Badge"
+      ],
+      "isActive": true,
+      "displayOrder": 2,
+      "createdAt": "2026-10-09T04:07:34.210Z"
+    },
+    {
+      "id": "plan_month",
+      "name": "1 Month Ultra VIP",
+      "durationDays": 30,
+      "price": 499,
+      "originalPrice": 999,
+      "badgeText": "MOST POPULAR 🔥",
+      "description": "Full 30 Days Unlimited Experience with all perks",
+      "features": [
+        "Unlimited Audio & Video Calls",
+        "Unlimited HD Photos & Private Vault",
+        "Unlimited AI Chat & Fast Replies",
+        "Access to all VIP Feed Posts",
+        "Priority Call Connection",
+        "Exclusive New Photos First Access",
+        "VIP Golden Crown Badge"
+      ],
+      "isActive": true,
+      "displayOrder": 3,
+      "createdAt": "2026-10-09T04:07:34.210Z"
+    },
+    {
+      "id": "plan_year",
+      "name": "1 Year Royal VIP",
+      "durationDays": 365,
+      "price": 1499,
+      "originalPrice": 3999,
+      "badgeText": "BEST VALUE 👑",
+      "description": "Full Year Complete VIP Access with Maximum Savings",
+      "features": [
+        "All Month VIP Features Included",
+        "365 Days Unlimited Calls & Media",
+        "Never run out of messages or pictures",
+        "VIP Royal Crown Profile Badge",
+        "24/7 Priority Support"
+      ],
+      "isActive": true,
+      "displayOrder": 4,
+      "createdAt": "2026-10-09T04:07:34.210Z"
+    }
+  ],
+  "coupons": [
+    {
+      "id": "coupon_welcome",
+      "code": "WELCOME50",
+      "discountType": "percentage",
+      "discountValue": 50,
+      "minOrderAmount": 0,
+      "maxDiscountAmount": 200,
+      "usageLimit": 500,
+      "usedCount": 0,
+      "validUntil": "2030-12-31T23:59:59.000Z",
+      "isActive": true,
+      "createdAt": "2026-10-09T04:07:34.317Z"
+    },
+    {
+      "id": "coupon_flat100",
+      "code": "VIP100",
+      "discountType": "flat",
+      "discountValue": 100,
+      "minOrderAmount": 200,
+      "maxDiscountAmount": 100,
+      "usageLimit": 200,
+      "usedCount": 0,
+      "validUntil": "2030-12-31T23:59:59.000Z",
+      "isActive": true,
+      "createdAt": "2026-10-09T04:07:34.317Z"
+    }
+  ],
+  "paymentSettings": {
+    "gatewayName": "razorpay",
+    "keyId": "rzp_test_eveykaDemoKey",
+    "keySecret": "eveykaSecretPlaceholder",
+    "webhookSecret": "",
+    "currency": "INR",
+    "isLiveMode": false,
+    "updatedAt": "2026-10-09T04:07:34.460Z"
+  },
+  "transactions": [],
+  "userDailyUsage": {
+    "guest_test@eveyka.guest": {
+      "2026-12-05": {
+        "repliesCount": 1,
+        "imagesSentCount": 0,
+        "updatedAt": "2026-12-05T09:54:19.227Z"
+      }
+    }
+  },
+  "userMemories": {
+    "guest_test@eveyka.guest": {
+      "identity": {
+        "name": "guest_test",
+        "nickname": "",
+        "city": "",
+        "jobOrCollege": "",
+        "birthday": "",
+        "gender": "unknown"
+      },
+      "preferences": {
+        "likes": [],
+        "dislikes": [],
+        "interests": [],
+        "favoriteFood": ""
+      },
+      "emotionalState": {
+        "currentMood": "playful",
+        "moodReason": "Continuing ongoing friendly-romantic conversation flow",
+        "bondScore": 50,
+        "lastInteractionTime": "2026-12-05T09:54:19.229Z",
+        "insideJokes": [],
+        "recentEvents": [],
+        "poutTriggered": false
+      },
+      "promisesAndReminders": [],
+      "customNotes": []
+    }
+  }
+}

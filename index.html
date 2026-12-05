@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, interactive-widget=resizes-content" />
+
+    <!-- Progressive Web App (PWA) Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Eveyka" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#03001e" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Primary SEO Meta Tags -->
+    <title>EVEYKA | Exclusive Aesthetic Media & Visual Content</title>
+    <meta name="title" content="EVEYKA | Exclusive Aesthetic Media & Visual Content" />
+    <meta name="description" content="Eveyka is a premium aesthetic media platform featuring exclusive visual content, curated images, and cinematic videos. Discover stunning visual stories crafted with artistry." />
+    <meta name="keywords" content="eveyka, aesthetic media, exclusive content, visual art, premium photos, cinematic videos, curated content" />
+    <meta name="author" content="Eveyka" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://eveyka.online/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://eveyka.online/" />
+    <meta property="og:title" content="EVEYKA | Exclusive Aesthetic Media & Visual Content" />
+    <meta property="og:description" content="Eveyka is a premium aesthetic media platform featuring exclusive visual content, curated images, and cinematic videos." />
+    <meta property="og:image" content="https://eveyka.online/favicon.png" />
+    <meta property="og:site_name" content="Eveyka" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://eveyka.online/" />
+    <meta name="twitter:title" content="EVEYKA | Exclusive Aesthetic Media & Visual Content" />
+    <meta name="twitter:description" content="Premium aesthetic media platform featuring exclusive visual content, curated images, and cinematic videos." />
+    <meta name="twitter:image" content="https://eveyka.online/favicon.png" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Eveyka",
+      "url": "https://eveyka.online",
+      "description": "Premium aesthetic media platform featuring exclusive visual content, curated images, and cinematic videos.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Eveyka",
+        "url": "https://eveyka.online",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://eveyka.online/favicon.png"
+        }
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://eveyka.online/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Google AdSense Verification -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6434494026178547" crossorigin="anonymous"></script>
+
+    <!-- Performance hints -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then(reg => console.log('ServiceWorker registered:', reg.scope))
+            .catch(err => console.error('ServiceWorker registration failed:', err));
+        });
+      }
+    </script>
+  </body>
+</html>
+

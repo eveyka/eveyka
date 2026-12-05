@@ -1,0 +1,16 @@
+name = "eveyka"
+compatibility_date = "2024-09-25"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eveyka-db"
+database_id = "fdf916d2-c417-45bc-a42a-d0dc8e8395b0"
+
+[[r2_buckets]]
+binding = "R2"
+bucket_name = "eveyka-media"
+
+[vars]
+JWT_SECRET = "eveyka-super-secret-production-key-2026"

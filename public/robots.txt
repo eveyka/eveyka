@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://eveyka.online/sitemap.xml
+
+# Block admin/private API routes from indexing
+Disallow: /api/
+Disallow: /server/
