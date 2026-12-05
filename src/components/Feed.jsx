@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Heart, Grid, List, Play, Volume2, VolumeX, RotateCcw, Crown, CheckCircle2, Loader2, MoreHorizontal, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Heart, Volume2, VolumeX, RotateCcw, Crown, CheckCircle2, Loader2, MoreHorizontal, ChevronLeft, ChevronRight } from 'lucide-react';
 import { fetchMedia, likeMedia, deleteMedia, updateMedia, fetchPublicAdminProfile } from '../services/api.js';
 import { useAuth } from '../services/useAuth.js';
 import { getUnlockedIds } from '../services/adUnlock.js';
-import StoriesBar from './StoriesBar.jsx';
-import CategoryFilter from './CategoryFilter.jsx';
 import AdSenseBanner from './AdSenseBanner.jsx';
 
 // Custom Modern Advanced SVG Icons
@@ -534,7 +532,7 @@ function PostMedia({ item, onSelectMedia, filteredMedia, doubleTapId, handleDoub
   );
 }
 
-export default function Feed({ onSelectMedia, onShare, bookmarkedList = [], onBookmarkToggle }) {
+export default function Feed({ searchQuery = '', onSelectMedia, onShare, bookmarkedList = [], onBookmarkToggle }) {
   const { token, isAdmin } = useAuth();
   const navigate = useNavigate();
   const [adUnlockedIds] = useState(() => getUnlockedIds('post'));
@@ -544,9 +542,6 @@ export default function Feed({ onSelectMedia, onShare, bookmarkedList = [], onBo
   const [editingDesc, setEditingDesc] = useState('');
   const [mediaItems, setMediaItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [viewMode, setViewMode] = useState('list'); // 'grid' or 'list'
-  const [selectedCategory, setSelectedCategory] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(5);
   const loaderRef = useRef(null);
   const [likedPosts, setLikedPosts] = useState(() => {
@@ -597,39 +592,14 @@ export default function Feed({ onSelectMedia, onShare, bookmarkedList = [], onBo
     return () => window.removeEventListener('eveyka_profile_updated', handleProfileUpdate);
   }, []);
 
-  // Filter criteria logic
+  // Filter criteria logic (Header Search Query)
   const filteredMedia = mediaItems.filter(item => {
-    // Category filter
-    let matchesCategory = true;
-    if (selectedCategory !== 'all') {
-      if (selectedCategory === 'reels') {
-        matchesCategory = item.type === 'video' || item.type === 'reel' || item.postType === 'reel' || item.category === 'Reels' || (item.tags && item.tags.some(t => t.toLowerCase().includes('reel')));
-      } else if (selectedCategory === 'aesthetic') {
-        matchesCategory = item.type === 'image' || item.type === 'carousel';
-      } else if (selectedCategory === 'vip') {
-        matchesCategory = item.isVip || (item.tags && item.tags.some(t => t.toLowerCase().includes('vip')));
-      } else if (selectedCategory === 'cyberpunk') {
-        matchesCategory = (item.title && item.title.toLowerCase().includes('cyber')) ||
-          (item.description && item.description.toLowerCase().includes('neon')) ||
-          (item.tags && item.tags.some(t => t.toLowerCase().includes('cyber')));
-      } else if (selectedCategory === 'nature') {
-        matchesCategory = (item.title && item.title.toLowerCase().includes('forest')) ||
-          (item.title && item.title.toLowerCase().includes('sunset')) ||
-          (item.description && item.description.toLowerCase().includes('ocean'));
-      }
-    }
-
-    // Search Query filter
-    let matchesSearch = true;
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
-      const titleMatch = (item.title || '').toLowerCase().includes(q);
-      const descMatch = (item.description || '').toLowerCase().includes(q);
-      const tagMatch = item.tags && item.tags.some(t => t.toLowerCase().includes(q));
-      matchesSearch = titleMatch || descMatch || tagMatch;
-    }
-
-    return matchesCategory && matchesSearch;
+    if (!searchQuery.trim()) return true;
+    const q = searchQuery.toLowerCase().trim();
+    const titleMatch = (item.title || '').toLowerCase().includes(q);
+    const descMatch = (item.description || '').toLowerCase().includes(q);
+    const tagMatch = item.tags && item.tags.some(t => t.toLowerCase().includes(q));
+    return titleMatch || descMatch || tagMatch;
   });
 
   const visibleMedia = filteredMedia.slice(0, visibleCount);
@@ -646,7 +616,7 @@ export default function Feed({ onSelectMedia, onShare, bookmarkedList = [], onBo
   // Reset pagination on filter change
   useEffect(() => {
     setVisibleCount(5);
-  }, [selectedCategory, searchQuery]);
+  }, [searchQuery]);
 
   // Set up intersection observer for infinite scroll
   useEffect(() => {
@@ -775,37 +745,6 @@ export default function Feed({ onSelectMedia, onShare, bookmarkedList = [], onBo
 
   return (
     <div>
-      {/* Dynamic Stories Carousel */}
-      <StoriesBar mediaList={mediaItems} />
-
-      {/* Category Pills and Live Search */}
-      <CategoryFilter
-        selectedCategory={selectedCategory}
-        onSelectCategory={setSelectedCategory}
-        searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
-      />
-
-      {/* Grid vs List View Filter Options */}
-      <div className="feed-filter-bar">
-        <button
-          className={`filter-tab ${viewMode === 'list' ? 'active' : ''}`}
-          onClick={() => setViewMode('list')}
-        >
-          <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <List size={16} /> Posts
-          </span>
-        </button>
-        <button
-          className={`filter-tab ${viewMode === 'grid' ? 'active' : ''}`}
-          onClick={() => setViewMode('grid')}
-        >
-          <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <Grid size={16} /> Grid
-          </span>
-        </button>
-      </div>
-
       {/* Media Feed Content */}
       <div style={{ minHeight: '300px' }}>
         {loading ? (
@@ -828,39 +767,6 @@ export default function Feed({ onSelectMedia, onShare, bookmarkedList = [], onBo
           <div style={{ textAlign: 'center', padding: '60px 20px', color: '#9ea5c0' }}>
             <p style={{ fontSize: '15px', fontWeight: '500' }}>No exclusive content available right now.</p>
             <p style={{ fontSize: '12px', color: '#5c627a', marginTop: '4px' }}>Admin will upload amazing videos soon!</p>
-          </div>
-        ) : viewMode === 'grid' ? (
-          // Grid View Layout
-          <div className="media-grid">
-            {visibleMedia.map(item => (
-              <div
-                key={item.id}
-                className="grid-item"
-                onClick={() => onSelectMedia(item, filteredMedia)}
-              >
-                {item.type !== 'image' && (
-                  <div className="grid-item-badge">
-                    {item.type === 'video' ? (
-                      <Play size={10} fill="currentColor" style={{ display: 'block' }} />
-                    ) : (
-                      <svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor" style={{ display: 'block' }}>
-                        <path d="M19 4H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm-1.5 12.5H6.5v-9h11v9ZM21.5 7v11a1.5 1.5 0 0 1-1.5 1.5H9v-1.5h11V7h1.5Z" />
-                      </svg>
-                    )}
-                  </div>
-                )}
-                {item.type === 'video' ? (
-                  <video src={item.url} muted playsInline style={{ pointerEvents: 'none' }} />
-                ) : (
-                  <img src={item.url} alt={item.title} loading="lazy" decoding="async" />
-                )}
-                <div className="grid-item-overlay">
-                  <div className="overlay-stats">
-                    <span className="overlay-stat"><Heart size={14} fill="#fff" /> {(item.likes || 0) + (item.fakeLikes || 0)}</span>
-                  </div>
-                </div>
-              </div>
-            ))}
           </div>
         ) : (
           // Instagram-like Card List Layout

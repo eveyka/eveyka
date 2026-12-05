@@ -39,7 +39,7 @@
       "description": "Golden hour cinematic aerial reel 🌅 #reels #aesthetic",
       "type": "video",
       "category": "reels",
-      "url": "https://assets.mixkit.co/videos/preview/mixkit-set-of-plateaus-seen-from-the-sky-in-a-sunset-26070-large.mp4",
+      "url": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
       "thumbnail": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=300&auto=format&fit=crop&q=80",
       "isLocked": false,
       "isVip": false,
@@ -89,7 +89,7 @@
       "thumbnail": "https://images.unsplash.com/photo-1448375240586-882707db888b?w=300&auto=format&fit=crop&q=80",
       "isLocked": false,
       "isVip": false,
-      "likes": 612,
+      "likes": 613,
       "fakeLikes": 180,
       "views": 4100,
       "createdAt": "2026-10-08T19:20:00.000Z",
@@ -108,7 +108,7 @@
       "description": "Cosmic time-lapse under midnight skies 🌌⚡ #reels #aesthetic",
       "type": "video",
       "category": "reels",
-      "url": "https://assets.mixkit.co/videos/preview/mixkit-night-sky-with-stars-at-a-calm-lake-time-lapse-sequence-4304-large.mp4",
+      "url": "https://www.w3schools.com/html/mov_bbb.mp4",
       "thumbnail": "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=300&auto=format&fit=crop&q=80",
       "isLocked": false,
       "isVip": false,
@@ -127,7 +127,7 @@
     }
   ],
   "analytics": {
-    "totalPageViews": 120,
+    "totalPageViews": 145,
     "sessions": [
       {
         "sessionId": "sess-gvgl1fb1a8r-1791518854072",
@@ -230,24 +230,40 @@
         "deviceType": "desktop",
         "userAgent": "",
         "startedAt": "2026-12-05T09:31:21.446Z",
-        "updatedAt": "2026-12-05T09:48:39.046Z",
-        "durationSeconds": 1003
+        "updatedAt": "2026-12-05T10:41:14.056Z",
+        "durationSeconds": 2191
       },
       {
         "sessionId": "sess-zsgjftt433-1796463157190",
         "deviceType": "desktop",
         "userAgent": "",
         "startedAt": "2026-12-05T09:32:37.194Z",
-        "updatedAt": "2026-12-05T10:02:03.058Z",
-        "durationSeconds": 1766
+        "updatedAt": "2026-12-05T10:41:03.046Z",
+        "durationSeconds": 2016
       },
       {
         "sessionId": "sess-tmm5h29kmtg-1796463552874",
         "deviceType": "desktop",
         "userAgent": "",
         "startedAt": "2026-12-05T09:39:12.881Z",
-        "updatedAt": "2026-12-05T10:02:18.046Z",
-        "durationSeconds": 669
+        "updatedAt": "2026-12-05T10:41:14.059Z",
+        "durationSeconds": 2191
+      },
+      {
+        "sessionId": "sess-iq30owzdi4j-1796465135705",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-12-05T10:05:35.716Z",
+        "updatedAt": "2026-12-05T10:41:14.053Z",
+        "durationSeconds": 2087
+      },
+      {
+        "sessionId": "sess-y4ri8li91jo-1796466090288",
+        "deviceType": "desktop",
+        "userAgent": "",
+        "startedAt": "2026-12-05T10:21:30.292Z",
+        "updatedAt": "2026-12-05T10:41:03.043Z",
+        "durationSeconds": 1173
       }
     ]
   },

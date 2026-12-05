@@ -1644,7 +1644,7 @@ Relationship: ${relationship}.
       const imgId = 'private-' + Date.now();
       await db.prepare(`
         INSERT INTO private_vault_images (id, title, url, r2_key, category, is_blurred, created_at)
-        VALUES (?, ?, ?, ?, ?, 1, datetime('now'))
+        VALUES (?, ?, ?, ?, ?, 0, datetime('now'))
       `).bind(imgId, title, imageUrl, r2Key, category).run();
 
       return jsonResponse({
@@ -1652,7 +1652,7 @@ Relationship: ${relationship}.
         title,
         url: imageUrl,
         category,
-        isBlurred: true
+        isBlurred: false
       }, 201);
     }
 

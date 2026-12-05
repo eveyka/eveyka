@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
-import { Shield, ArrowLeft, Home, LogIn, User, Check, MessageCircle, Maximize, Minimize, Plus } from 'lucide-react';
+import { Shield, ArrowLeft, Home, LogIn, User, Check, MessageCircle, Maximize, Minimize, Plus, Search, X } from 'lucide-react';
 import { Routes, Route, useNavigate, useLocation, Navigate } from 'react-router-dom';
 import Feed from './components/Feed.jsx';
 import InstallPrompt from './components/InstallPrompt.jsx';
@@ -54,6 +54,8 @@ export default function App() {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [hasUnreadChat, setHasUnreadChat] = useState(false);
   const [backgroundToast, setBackgroundToast] = useState(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Clear unread indicator when entering chat screen
   useEffect(() => {
@@ -331,68 +333,168 @@ export default function App() {
               transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease'
             }}
           >
-            {location.pathname !== '/' && (
+            {location.pathname !== '/' && !searchOpen && (
               <button className="icon-btn" onClick={handleBack} style={{ marginRight: '12px' }}>
                 <ArrowLeft size={18} />
               </button>
             )}
 
-            <div className="logo-container" onClick={() => navigate('/')} style={{ cursor: 'pointer', gap: 0, marginRight: 'auto' }}>
-              <span className="logo-text">Eveyka</span>
-            </div>
+            {searchOpen ? (
+              <div style={{
+                flex: 1,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                background: 'rgba(255, 255, 255, 0.06)',
+                border: '1px solid rgba(255, 255, 255, 0.14)',
+                borderRadius: '20px',
+                padding: '0 10px',
+                height: '34px'
+              }}>
+                <Search size={15} style={{ color: 'var(--text-secondary)', flexShrink: 0 }} />
+                <input
+                  type="text"
+                  autoFocus
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    if (location.pathname !== '/') navigate('/');
+                  }}
+                  placeholder="Search feeds, reels, #tags..."
+                  style={{
+                    flex: 1,
+                    background: 'transparent',
+                    border: 'none',
+                    outline: 'none',
+                    color: '#fff',
+                    fontSize: '13px',
+                    minWidth: 0
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setSearchOpen(false);
+                  }}
+                  style={{
+                    background: 'none',
+                    border: 'none',
+                    color: 'var(--text-secondary)',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    alignItems: 'center',
+                    padding: '2px'
+                  }}
+                  aria-label="Close search"
+                >
+                  <X size={15} />
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="logo-container" onClick={() => navigate('/')} style={{ cursor: 'pointer', gap: 0, marginRight: 'auto' }}>
+                  <span className="logo-text">Eveyka</span>
+                </div>
 
-            {/* Header Action Buttons */}
-            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-              {isAdmin && (
-                <>
+                {/* Header Action Buttons */}
+                <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+                  <button
+                    className="icon-btn"
+                    onClick={() => {
+                      if (location.pathname !== '/') navigate('/');
+                      setSearchOpen(true);
+                    }}
+                    title="Search"
+                  >
+                    <Search size={18} />
+                  </button>
+
+                  {isAdmin && (
+                    <>
+                      <button 
+                        className="icon-btn"
+                        onClick={() => setUploadOpen(true)}
+                        title="Create Post / Reel"
+                        style={{ color: 'var(--accent-pink)', border: '1px solid rgba(255, 0, 127, 0.3)', background: 'rgba(255, 0, 127, 0.1)' }}
+                      >
+                        <Plus size={18} />
+                      </button>
+                      <button 
+                        className="icon-btn"
+                        onClick={() => navigate('/admin')}
+                        title="Admin Dashboard"
+                        style={{ color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.4)', background: 'rgba(245, 158, 11, 0.1)' }}
+                      >
+                        <Shield size={17} />
+                      </button>
+                    </>
+                  )}
+
                   <button 
                     className="icon-btn"
-                    onClick={() => setUploadOpen(true)}
-                    title="Create Post / Reel"
-                    style={{ color: 'var(--accent-pink)', border: '1px solid rgba(255, 0, 127, 0.3)', background: 'rgba(255, 0, 127, 0.1)' }}
+                    onClick={toggleFullscreen}
+                    title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
                   >
-                    <Plus size={18} />
+                    {isFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
                   </button>
+
                   <button 
-                    className="icon-btn"
-                    onClick={() => navigate('/admin')}
-                    title="Admin Dashboard"
-                    style={{ color: '#fbbf24', border: '1px solid rgba(245, 158, 11, 0.4)', background: 'rgba(245, 158, 11, 0.1)' }}
+                    className={`icon-btn ${isContactPage ? 'active' : ''}`}
+                    onClick={() => navigate('/contact')}
+                    title="Chat with Support"
+                    style={{ position: 'relative' }}
                   >
-                    <Shield size={17} />
+                    <MessageCircle size={18} />
+                    {hasUnreadChat && (
+                      <span style={{
+                        position: 'absolute',
+                        top: '2px',
+                        right: '2px',
+                        width: '6px',
+                        height: '6px',
+                        borderRadius: '50%',
+                        background: 'var(--accent-pink)',
+                        boxShadow: '0 0 6px var(--accent-pink)'
+                      }} />
+                    )}
                   </button>
-                </>
-              )}
 
-              <button 
-                className="icon-btn"
-                onClick={toggleFullscreen}
-                title={isFullscreen ? "Exit Fullscreen" : "Enter Fullscreen"}
-              >
-                {isFullscreen ? <Minimize size={18} /> : <Maximize size={18} />}
-              </button>
-
-              <button 
-                className={`icon-btn ${isContactPage ? 'active' : ''}`}
-                onClick={() => navigate('/contact')}
-                title="Chat with Support"
-                style={{ position: 'relative' }}
-              >
-                <MessageCircle size={18} />
-                {hasUnreadChat && (
-                  <span style={{
-                    position: 'absolute',
-                    top: '2px',
-                    right: '2px',
-                    width: '6px',
-                    height: '6px',
-                    borderRadius: '50%',
-                    background: 'var(--accent-pink)',
-                    boxShadow: '0 0 6px var(--accent-pink)'
-                  }} />
-                )}
-              </button>
-            </div>
+                  {!isLoggedIn ? (
+                    <button
+                      type="button"
+                      onClick={() => navigate('/login')}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '5px',
+                        padding: '6px 12px',
+                        borderRadius: '18px',
+                        border: 'none',
+                        background: 'linear-gradient(135deg, var(--accent-pink), var(--accent-purple))',
+                        color: '#fff',
+                        fontSize: '12px',
+                        fontWeight: '700',
+                        cursor: 'pointer',
+                        boxShadow: '0 4px 12px rgba(255, 0, 127, 0.3)',
+                        flexShrink: 0
+                      }}
+                    >
+                      <LogIn size={14} />
+                      <span>Login</span>
+                    </button>
+                  ) : (
+                    <button
+                      className={`icon-btn ${location.pathname === '/profile' ? 'active' : ''}`}
+                      onClick={() => navigate('/profile')}
+                      title="Profile"
+                    >
+                      <User size={18} />
+                    </button>
+                  )}
+                </div>
+              </>
+            )}
           </header>
         )}
 
@@ -411,6 +513,7 @@ export default function App() {
             <Route path="/" element={
               <div className="page-transition">
                 <Feed 
+                  searchQuery={searchQuery}
                   onSelectMedia={handleSelectMedia}
                   onShare={handleShare}
                   bookmarkedList={bookmarkedPosts}

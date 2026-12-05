@@ -5,18 +5,22 @@ const DEFAULT_ADSENSE_PUB_ID = 'ca-pub-6434494026178547';
 
 export default function AdSenseBanner({ variant = 'banner', style = {} }) {
   const pubId = import.meta.env.VITE_ADSENSE_PUB_ID || DEFAULT_ADSENSE_PUB_ID;
+  const slotId = import.meta.env.VITE_ADSENSE_SLOT_ID || '';
+  const isLocalhost =
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+  const shouldLoadLiveAd = !isLocalhost && Boolean(pubId && pubId !== 'YOUR_ADSENSE_PUB_ID' && slotId);
   const isCompact = variant === 'compact';
   const isLarge = variant === 'large';
 
   useEffect(() => {
+    if (!shouldLoadLiveAd) return;
     try {
-      if (typeof window !== 'undefined' && pubId && pubId !== 'YOUR_ADSENSE_PUB_ID') {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      }
+      (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {
       // AdSense push can throw if ad-blocker is active or slot already filled
     }
-  }, [pubId]);
+  }, [shouldLoadLiveAd]);
 
   if (!pubId || pubId === 'YOUR_ADSENSE_PUB_ID') {
     return null;
@@ -101,22 +105,24 @@ export default function AdSenseBanner({ variant = 'banner', style = {} }) {
           )}
         </div>
 
-        <ins
-          className="adsbygoogle"
-          style={{
-            display: 'block',
-            position: 'relative',
-            zIndex: 1,
-            width: '100%',
-            minWidth: '250px',
-            maxWidth: '480px',
-            height: slotHeight
-          }}
-          data-ad-client={pubId}
-          data-ad-slot="auto"
-          data-ad-format={isLarge ? 'rectangle' : 'auto'}
-          data-full-width-responsive="true"
-        />
+        {shouldLoadLiveAd && (
+          <ins
+            className="adsbygoogle"
+            style={{
+              display: 'block',
+              position: 'relative',
+              zIndex: 1,
+              width: '100%',
+              minWidth: '250px',
+              maxWidth: '480px',
+              height: slotHeight
+            }}
+            data-ad-client={pubId}
+            data-ad-slot={slotId}
+            data-ad-format={isLarge ? 'rectangle' : 'auto'}
+            data-full-width-responsive="true"
+          />
+        )}
       </div>
     </div>
   );

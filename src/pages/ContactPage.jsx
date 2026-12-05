@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Send, Lock, CheckCircle2, Loader2, Sparkles, ArrowLeft, Eye, EyeOff, Heart, Smile, Trash2, ChevronDown, Phone, Mic, MicOff, Brain, X } from 'lucide-react';
+import { Send, Lock, CheckCircle2, Sparkles, ArrowLeft, Eye, EyeOff, Heart, Smile, Trash2, ChevronDown, Phone, Mic, MicOff, Brain, X } from 'lucide-react';
 import { fetchAIKeys, saveAIKey, fetchOpenRouterFreeModels, saveChatMessage, fetchPrivateImages, fetchPublicAdminProfile } from '../services/api.js';
 import AudioCallModal from '../components/AudioCallModal.jsx';
 import AdSenseBanner from '../components/AdSenseBanner.jsx';
@@ -3621,130 +3621,6 @@ Keep it extremely concise. Output ONLY the summary.`;
             <Lock size={10} style={{ color: 'rgba(255,255,255,0.35)' }} />
             <span style={{ fontSize: '10px', fontWeight: '600', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.4px', textTransform: 'uppercase' }}>
               Private • Disappears after viewing
-            </span>
-          </div>
-        </div>
-      )}
-
-      {/* ====== Fullscreen Interactive Call Overlay ====== */}
-      {activeCallType && (
-        <div 
-          style={{
-            position: 'fixed',
-            top: 0, left: 0, right: 0, bottom: 0,
-            background: 'rgba(10, 12, 22, 0.96)',
-            zIndex: 10000,
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            padding: '80px 24px 60px',
-            backdropFilter: 'blur(30px)',
-            WebkitBackdropFilter: 'blur(30px)',
-            color: '#fff',
-            animation: 'chatBubbleFadeIn 0.3s ease forwards'
-          }}
-        >
-          {/* Top background blur effect */}
-          <div style={{
-            position: 'absolute',
-            top: '10%',
-            width: '200px',
-            height: '200px',
-            borderRadius: '50%',
-            background: 'var(--accent-pink)',
-            filter: 'blur(100px)',
-            opacity: 0.15,
-            zIndex: 1
-          }} />
-
-          {/* Caller Profile Card */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px', zIndex: 2, marginTop: '20px' }}>
-            <div style={{
-              width: '120px',
-              height: '120px',
-              borderRadius: '50%',
-              background: 'linear-gradient(45deg, var(--accent-purple), var(--accent-pink))',
-              padding: '4px',
-              boxShadow: '0 12px 40px rgba(255, 0, 127, 0.25)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              animation: callStatus.toLowerCase().includes('busy') ? 'none' : 'float-breathing 3s ease-in-out infinite'
-            }}>
-              <img 
-                src={adminProfile.photoURL}
-                alt="Avatar"
-                style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover', border: '3px solid #0a0c16' }}
-              />
-            </div>
-
-            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '6px' }}>
-              <span style={{ fontSize: '24px', fontWeight: '800', letterSpacing: '-0.5px' }}>
-                {adminProfile.displayName}
-              </span>
-              <span style={{ 
-                fontSize: '13px', 
-                color: callStatus.toLowerCase().includes('busy') ? 'var(--accent-pink)' : 'var(--accent-cyan)', 
-                fontWeight: '600', 
-                textTransform: 'uppercase',
-                letterSpacing: '0.8px',
-                textAlign: 'center',
-                padding: '0 20px'
-              }}>
-                {callStatus}
-              </span>
-            </div>
-          </div>
-
-          {/* Call type specific element (e.g. video preview card placeholder) */}
-          {activeCallType === 'video' && !callStatus.toLowerCase().includes('busy') && (
-            <div style={{
-              width: '100%',
-              maxWidth: '300px',
-              height: '180px',
-              borderRadius: '24px',
-              background: 'rgba(255,255,255,0.03)',
-              border: '1px solid rgba(255,255,255,0.08)',
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '10px',
-              zIndex: 2,
-              backdropFilter: 'blur(10px)',
-              boxShadow: '0 8px 32px rgba(0,0,0,0.3)'
-            }}>
-              <Loader2 size={24} className="pulse-active" style={{ color: 'var(--accent-pink)' }} />
-              <span style={{ fontSize: '11px', color: 'var(--text-secondary)', fontWeight: '600' }}>connecting camera feed...</span>
-            </div>
-          )}
-
-          {/* Call action buttons (End Call) */}
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '20px', zIndex: 2 }}>
-            <button 
-              onClick={handleEndCall}
-              style={{
-                width: '64px',
-                height: '64px',
-                borderRadius: '50%',
-                background: '#ff3b30',
-                border: 'none',
-                color: '#fff',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                boxShadow: '0 8px 30px rgba(255, 59, 48, 0.4)',
-                transition: 'all 0.2s ease'
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.transform = 'scale(1.08)'; e.currentTarget.style.boxShadow = '0 12px 40px rgba(255, 59, 48, 0.5)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.transform = 'scale(1)'; e.currentTarget.style.boxShadow = '0 8px 30px rgba(255, 59, 48, 0.4)'; }}
-            >
-              <span style={{ fontSize: '24px', transform: 'rotate(135deg)', display: 'inline-block' }}>📞</span>
-            </button>
-            <span style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: '700', letterSpacing: '0.5px', textTransform: 'uppercase' }}>
-              decline call
             </span>
           </div>
         </div>

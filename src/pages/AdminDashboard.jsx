@@ -1578,30 +1578,6 @@ export default function AdminDashboard({ onLogout: propLogout }) {
         >
           <MessageSquare size={14} /> Chats
         </button>
-        <button 
-          className={activeTab === 'vip_plans' ? 'active' : ''}
-          onClick={() => setActiveTab('vip_plans')}
-          style={{
-            flex: 1,
-            minWidth: '110px',
-            background: activeTab === 'vip_plans' ? 'linear-gradient(135deg, #f59e0b, #ec4899)' : 'none',
-            border: 'none',
-            color: activeTab === 'vip_plans' ? '#fff' : 'var(--text-secondary)',
-            padding: '8px 12px',
-            borderRadius: '8px',
-            fontSize: '12px',
-            fontWeight: '700',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            gap: '6px',
-            transition: 'all 0.2s ease',
-            boxShadow: activeTab === 'vip_plans' ? '0 0 12px rgba(245, 158, 11, 0.4)' : 'none'
-          }}
-        >
-          <Crown size={14} style={{ color: activeTab === 'vip_plans' ? '#fff' : '#f59e0b' }} /> VIP & Plans
-        </button>
       </div>
 
       {/* RENDER TELEMETRY TAB */}
